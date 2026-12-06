@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-fern-shell="simple" data-fern-product="annotate">
+<html lang="en" data-fern-shell="simple" data-fern-ui data-fern-product="annotate">
   <head>
   <script src="/scripts/icons.js"></script>
   <script src="/scripts/theme.js"></script>
@@ -9,13 +9,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Photo Annotator - Annotate | Phrond</title>
     <meta name="description" content="Add labels, arrows, and hand-drawn circles to a photo, then save the finished image.">
+    <link rel="stylesheet" href="static/annotate.css">
     <script src="/scripts/navigation.js" defer></script>
     <script src="/scripts/account-save.js"></script>
     <script src="/scripts/slider-control.js"></script>
     <script src="/scripts/color-sets.js"></script>
   </head>
   <body>
-    <header class="site-header">
+    <header class="fern-ui site-header">
       <div class="site-header-inner">
         <div class="brand-product-lockup">
           <a class="fern-brand" href="/">Phrond</a>
@@ -31,7 +32,7 @@
 
     <div class="page-shell">
       <main class="controls-layout">
-        <aside class="control-nav fern-panel" aria-label="Annotation controls" data-collapsible-sidebar>
+        <aside class="fern-ui control-nav fern-panel" aria-label="Annotation controls" data-collapsible-sidebar>
         <button class="fern-sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="true"><svg class="fern-icon sidebar-toggle-indicator" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><use href="/styles/assets/fern-icons.svg#chevron_left"></use></svg></button>
           <h3 id="colors-heading">Colors</h3>
           <section class="control-nav-section" aria-labelledby="colors-heading">
@@ -90,33 +91,35 @@
         </aside>
 
         <section class="controls-panel-container">
-          <div class="studio-view controls-panel workspace-panel fern-panel">
-            <div class="fern-panel-header border-preview-header">
+          <div class="studio-view controls-panel workspace-panel">
+            <div class="fern-ui fern-panel fern-workspace-surface" aria-hidden="true"></div>
+            <div class="fern-ui fern-panel-header border-preview-header">
               <h2>Photo Annotator</h2>
             </div>
-            <div class="motif-preview-frame border-canvas-container aspect-landscape annotate-canvas-frame" data-drop-zone>
-              <div class="empty-state">
+            <div class="annotate-canvas-frame" data-drop-zone>
+              <div class="fern-ui fern-preview-surface" aria-hidden="true"></div>
+              <div class="fern-ui empty-state">
                 <div class="empty-art" aria-hidden="true"><svg viewBox="0 0 260 190"><rect x="20" y="20" width="220" height="150" rx="3"/><path d="M35 142l55-53 38 32 30-24 67 58"/><circle cx="183" cy="65" r="18"/><path class="empty-arrow" d="M228 22l-45 41m2-24-2 24 24-3"/><path class="empty-circle" d="M49 92c-3-31 27-53 65-51 39 2 61 24 55 52-7 31-42 43-77 36-27-5-42-18-43-37z"/></svg></div>
                 <h2>Drop a photo here</h2>
                 <label class="fern-label fern-button fern-button-primary" for="photo-input">Import Image<input id="photo-input" type="file" accept="image/*" hidden></label>
               </div>
-              <div class="canvas-wrap" hidden><canvas id="annotation-canvas" aria-label="Photo annotation canvas"></canvas></div>
+              <div class="canvas-wrap" data-fern-canvas hidden><canvas id="annotation-canvas" aria-label="Photo annotation canvas"></canvas></div>
             </div>
-            <div class="workspace-actions" aria-label="Photo actions">
+            <div class="fern-ui workspace-actions" aria-label="Photo actions">
               <button class="fern-button fern-button-secondary fern-button-small" type="button" data-action="new">New</button>
               <button class="fern-button fern-button-secondary fern-button-small" type="button" data-action="undo" disabled>Undo</button>
               <button class="fern-button fern-button-secondary fern-button-small" type="button" data-action="redo" disabled>Redo</button>
               <button class="fern-button fern-button-secondary fern-button-small" type="button" data-action="delete" disabled>Delete</button>
               <button class="fern-button fern-button-secondary fern-button-small" type="button" data-action="clear">Clear</button>
             </div>
-            <div class="canvas-footer"><span class="canvas-meta">No photo loaded</span><span class="status-msg" role="status" aria-live="polite"></span></div>
+            <div class="fern-ui canvas-footer"><span class="canvas-meta">No photo loaded</span><span class="status-msg" role="status" aria-live="polite"></span></div>
           </div>
         </section>
       </main>
       {{site_footer}}
     </div>
 
-    <dialog class="fern-dialog" id="color-dialog" aria-labelledby="color-dialog-title">
+    <dialog class="fern-ui fern-dialog" id="color-dialog" aria-labelledby="color-dialog-title">
       <div class="fern-dialog-header">
         <div><p class="fern-label">Drawing color</p><h2 id="color-dialog-title">Edit stroke color</h2></div>
         <button class="fern-button fern-close" type="button" data-color-close aria-label="Close color picker" title="Close"><svg class="fern-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><use href="/styles/assets/fern-icons.svg#close"></use></svg></button>
