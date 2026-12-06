@@ -762,7 +762,7 @@
       const rotate = rotationHandle(selectedItem);
       if (rotate) {
         const radius = screenSize(8);
-        const handleGrey = getComputedStyle(canvas).getPropertyValue("--phrond-text-subtle").trim() || "#87978a";
+        const handleGrey = window.FernTheme?.get() === "light" ? "#747476" : "#8b8b89";
         ctx.setLineDash([screenSize(2), screenSize(3)]);
         ctx.lineWidth = screenSize(1.2);
         ctx.strokeStyle = handleGrey;
