@@ -37,8 +37,8 @@
   const exportButton = document.querySelector('[data-action="export"]');
   const undoButtons = document.querySelectorAll('[data-action="undo"]');
   const redoButtons = document.querySelectorAll('[data-action="redo"]');
-  const STORAGE_KEY = "phrond.annotate.state.v1";
-  const DB_NAME = "phrond-annotate";
+  const STORAGE_KEY = "fern.annotate.state.v1";
+  const DB_NAME = "fern-annotate";
   const IMAGE_KEY = "active-photo";
 
   const state = {

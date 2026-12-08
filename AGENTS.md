@@ -2,8 +2,8 @@
 
 ## Naming
 
-- The public product is **Phrond Annotate**. Keep that name in user-facing copy;
-  use Fern in repository and implementation names.
+- Use **Fern** in repository and implementation names. Keep the public product
+  name in user-facing copy.
 
 ## Documentation in Landing
 
