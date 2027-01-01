@@ -310,24 +310,13 @@
   }
 
   function arrowPoints(item) {
-    const pointLength = scaledSize(item.pointLength ?? state.arrowPointLength);
-    const lineLength = scaledSize(item.lineLength ?? state.arrowLineLength);
-    const headHalf = scaledSize(item.headWidth ?? state.arrowHeadWidth) / 2;
-    const lineHalf = Math.min(headHalf * .8, scaledSize(item.lineWeight ?? state.arrowLineWeight) / 2);
-    const wingAngle = (item.wingAngle ?? state.arrowWingAngle) * Math.PI / 180;
-    const wingRun = Math.min(pointLength * .8, Math.max(0, (headHalf - lineHalf) / Math.max(.01, Math.tan(wingAngle))));
-    const shoulder = -pointLength;
-    const join = shoulder + wingRun;
-    const tail = -(pointLength + lineLength);
-    return [
-      [0, 0],
-      [shoulder, -headHalf],
-      [join, -lineHalf],
-      [tail, -lineHalf],
-      [tail, lineHalf],
-      [join, lineHalf],
-      [shoulder, headHalf],
-    ];
+    return FernArrow.points({
+      pointLength: scaledSize(item.pointLength ?? state.arrowPointLength),
+      lineLength: scaledSize(item.lineLength ?? state.arrowLineLength),
+      headWidth: scaledSize(item.headWidth ?? state.arrowHeadWidth),
+      lineWeight: scaledSize(item.lineWeight ?? state.arrowLineWeight),
+      wingAngle: item.wingAngle ?? state.arrowWingAngle,
+    });
   }
 
   function arrowWorldPoints(item) {
